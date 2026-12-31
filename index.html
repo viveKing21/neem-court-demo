@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neem Court · Explore the homes</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw 5vw;max-width:1250px;background:#f7f4ea;color:#1c3932;font:16px/1.5 Arial}header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding:16px 0;border-bottom:1px solid #acb5a8;font:26px Georgia}small,label{font:600 11px/1.6 Arial;letter-spacing:1.6px;text-transform:uppercase}main{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;margin:5% 0;align-items:center}figure{margin:0;background:#174b41;color:#fff6dd;padding:7%;border-radius:48% 48% 3px 3px;text-align:center}svg{width:100%;margin-top:12%;font:12px Arial}h1{font:clamp(38px,5vw,68px)/1 Georgia;letter-spacing:-2px;margin:15px 0}button,select,textarea{font:inherit;color:inherit;background:transparent;border:1px solid #9ba99d;border-radius:5px;padding:11px;width:100%}button,select{cursor:pointer}button[aria-pressed=true],#copy{background:#174b41;color:white}button:hover{outline:2px solid #bd8856}select,textarea{margin:5px 0 12px}textarea{font-size:15px;height:108px;resize:vertical}p{margin:15px 0}footer{font-size:13px;padding:15px 0}#status{font-size:14px;min-height:24px}
+@media(max-width:730px){main{display:flex;flex-direction:column;gap:24px}figure{width:100%;border-radius:4px;padding:4%}svg{margin:0;max-height:240px}header{font-size:20px}small{font-size:10px}section{width:100%}}
+</style>
+<header>Neem Court <small>Fictional property demo</small></header>
+<main><figure><svg viewBox="0 0 380 350" role="img" aria-label="Illustrative apartment floor plan">
+<g fill="none" stroke="#f6e7c8" stroke-width="4"><path d="M20 60H360V320H212M170 320H20Z M20 200H84M115 200H160V60 M160 200V244M160 274V320 M160 128H200M231 128H360 M270 60V128"/>
+<path stroke-width="1" d="M25 60V35H155V60 M36 85H138V165H36Z M39 90H58V122H39Z M39 127H58V160H39Z M196 300V255H277V300Z M196 278H277 M310 306V240H335V306Z M180 71V87H245V71Z"/>
+<g id="second"><path d="M270 128V178M270 205V222H360"/><path stroke-width="1" d="M282 135H348V191H282Z M285 139H345V152H285Z"/></g></g>
+<g text-anchor="middle" fill="#fff8da"><text x="90" y="50">Balcony</text><text x="90" y="186">Bedroom</text><text x="90" y="265">Kitchen</text><text x="214" y="111">Bath</text><text x="315" y="100">Utility</text><text x="215" y="206">Living</text><text id="room" x="315" y="213">Bedroom</text><text x="190" y="341">↑ Entry</text></g></svg>
+<figcaption id="caption"></figcaption></figure>
+<section><small>01 / Choose a layout</small><h1>Find your space</h1>
+<nav><button id="one">1 bedroom</button><button id="two">2 bedrooms</button></nav>
+<p id="details"></p>
+<label for="slot">02 / Preferred viewing time</label>
+<select id="slot"><option>Weekday morning</option><option>Weekday evening</option><option>Weekend morning</option><option>Weekend evening</option></select>
+<label for="note">03 / Enquiry preview</label>
+<textarea id="note" readonly></textarea><button id="copy">Copy viewing request</button><div id="status" role="status"></div></section></main>
+<footer>Illustrative plans only, drawn without scale. Copying sends nothing and makes no booking. AI-assisted portfolio project by Vivek.</footer>
+<script>
+const el=id=>document.getElementById(id)
+let count=2
+function render(){
+ const single=count===1,ref=single?'NC-104':'NC-208',area=single?690:945
+ el('one').setAttribute('aria-pressed',single)
+ el('two').setAttribute('aria-pressed',!single)
+ el('second').style.display=single?'none':''
+ el('room').textContent=single?'Dining':'Bedroom'
+ el('caption').textContent=ref+' / '+area+' sq ft'
+ el('details').textContent=single?'First floor · Open dining area · Balcony':'Second floor · Two bedrooms · Balcony'
+ el('note').value='Hi, I’d like to view Neem Court '+ref+' ('+count+' BHK, '+area+' sq ft). My preference is '+el('slot').value.toLowerCase()+'. Could you share available dates?'
+ el('status').textContent=''
+}
+el('one').onclick=()=>{count=1;render()}
+el('two').onclick=()=>{count=2;render()}
+el('slot').onchange=render
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('note').value);el('status').textContent='Copied. Paste into your preferred messaging app.'}catch{el('note').select();el('status').textContent='Use Copy on the selected text.'}}
+render()
+</script></html>
